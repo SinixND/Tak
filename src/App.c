@@ -21,7 +21,7 @@
 #include "Render_Interface.h"
 #include "Simulation.h"
 #include "StoneTypeId.h"
-#include "UI_Interface.h"
+#include "UI.h"
 #include <assert.h>
 #include <stdbool.h>
 
