@@ -1,7 +1,7 @@
 #include "Context_Interface.h"
 
 #ifdef BACKEND_RAYLIB
-#include "Layout_Raylib.h"
+#include "Constants_Raylib.h"
 #include "UI.h"
 #include <raylib.h>
 
@@ -13,17 +13,17 @@ void setupBackend( UI* const pUI )
 
     /// Initialize window
     InitWindow(
-        WINDOW_WIDTH,
-        WINDOW_HEIGHT,
+        pUI->windowWidth,
+        pUI->windowHeight,
         "Tak"
     );
 
     /// Raylib Settings
     // SetWindowIcon( AppData::FAVICON );
-    SetWindowMinSize(
-        WINDOW_WIDTH_MIN,
-        WINDOW_HEIGHT_MIN
-    );
+    // SetWindowMinSize(
+    //     WINDOW_WIDTH_MIN,
+    //     WINDOW_HEIGHT_MIN
+    // );
 
     /// Font
     pUI->font = LoadFontEx(
@@ -38,7 +38,7 @@ void setupBackend( UI* const pUI )
               pUI->font,
               "X",
               pUI->fontSize,
-              pUI->spacing
+              pUI->fontSpacing
         )
               .x;
 

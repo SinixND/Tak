@@ -4,15 +4,22 @@
 #include "GameScreenElementId.h"
 #include "SelectScreenElementId.h"
 #include "UIElement.h"
+#include "raylib.h"
 
 typedef struct UI
 {
     UIElement selectScreenElements[SELECT_SCREEN_ELEMENT_COUNT];
     UIElement gameScreenElements[GAME_SCREEN_ELEMENT_COUNT];
 
-    /// Not used for ncurses
+#ifdef BACKEND_RAYLIB
     float windowWidth;
     float windowHeight;
+
+    Font font;
+    float fontSize;
+    float fontWidth;
+    float fontSpacing;
+#endif
 } UI;
 
 /// Set initial UIElements
