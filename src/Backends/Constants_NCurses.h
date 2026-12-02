@@ -1,6 +1,7 @@
 #ifndef IG20261101195551
 #define IG20261101195551
 
+#ifdef BACKEND_NCURSES
 /// Color IDs 1-6 are available (BLACK = 0, WHITE = 7)
 static int const COLOR_PLAYER_WHITE = 1;
 static int const COLOR_PLAYER_BLACK = 2;
@@ -16,4 +17,5 @@ static int const COLORS_PLAYER_BLACK_WEAK = 5;
 static int const COLORS_UI = 6;
 static int const COLORS_INACTIVE = 7;
 
+#endif
 #endif
