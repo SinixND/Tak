@@ -29,8 +29,14 @@ void renderText(
     Color const* const pColor
 );
 /// UI elements position and size needs to include border weight
-void renderBox( UIElement const* const pUIElement );
-void renderButton( UIElement const* const pUIElement );
+void renderBox(
+    UI const* const pUI,
+    UIElement const* const pUIElement
+);
+void renderButton(
+    UI const* const pUI,
+    UIElement const* const pUIElement
+);
 
 void renderStartScreen( UI const* const pUI );
 void renderUI( App const* const pApp );
@@ -107,8 +113,8 @@ void renderText(
             pUIElement->text
         ),
         (Vector2){
-            50,
-            50
+            pUIElement->x * pUI->windowWidth,
+            pUIElement->y * pUI->windowHeight
         },
         pUI->fontSize,
         pUI->fontSpacing,
@@ -116,33 +122,41 @@ void renderText(
     );
 }
 
-void renderBox( UIElement const* const pUIElement )
+void renderBox(
+    UI const* const pUI,
+    UIElement const* const pUIElement
+)
 {
     DrawRectangleLinesEx(
         (Rectangle){
-            pUIElement->x,
-            pUIElement->y,
-            pUIElement->width,
-            pUIElement->height
+            pUIElement->x * pUI->windowWidth,
+            pUIElement->y * pUI->windowHeight,
+            pUIElement->width * pUI->windowWidth,
+            pUIElement->height * pUI->windowHeight
         },
         1,
         COLOR_UI
     );
 }
-/*
 
-void renderButton( UIElement const* const pUIElement )
+void renderButton(
+    UI const* const pUI,
+    UIElement const* const pUIElement
+)
 {
-    renderBox( pUIElement );
+    renderBox(
+        pUI,
+        pUIElement
+    );
 
-    mvprintw(
-        pUIElement->y + 1,
-        pUIElement->x + 1,
-        "%s",
-        pUIElement->text
+    renderText(
+        pUI,
+        pUIElement,
+        &COLOR_UI
     );
 }
 
+/*
 void renderStartScreen( UI const* const pUI )
 {
     attron( COLOR_PAIR( COLORS_UI ) );
