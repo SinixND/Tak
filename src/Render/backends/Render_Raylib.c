@@ -116,64 +116,20 @@ void renderText(
     );
 }
 
-/*
 void renderBox( UIElement const* const pUIElement )
 {
-    /// Edges
-    mvaddch(
-        pUIElement->y,
-        pUIElement->x,
-        '+'
-    );
-
-    mvaddch(
-        pUIElement->y + pUIElement->height - 1,
-        pUIElement->x,
-        '+'
-    );
-
-    mvaddch(
-        pUIElement->y,
-        pUIElement->x + pUIElement->width - 1,
-        '+'
-    );
-
-    mvaddch(
-        pUIElement->y + pUIElement->height - 1,
-        pUIElement->x + pUIElement->width - 1,
-        '+'
-    );
-
-    for ( int x = 1; x < ( pUIElement->width - 1 ); ++x )
-    {
-        mvaddch(
-            pUIElement->y,
-            pUIElement->x + x,
-            '-'
-        );
-
-        mvaddch(
-            pUIElement->y + pUIElement->height - 1,
-            pUIElement->x + x,
-            '-'
-        );
-    }
-
-    for ( int y = 1; y < ( pUIElement->height - 1 ); ++y )
-    {
-        mvaddch(
-            pUIElement->y + y,
+    DrawRectangleLinesEx(
+        (Rectangle){
             pUIElement->x,
-            '|'
-        );
-
-        mvaddch(
-            pUIElement->y + y,
-            pUIElement->x + pUIElement->width - 1,
-            '|'
-        );
-    }
+            pUIElement->y,
+            pUIElement->width,
+            pUIElement->height
+        },
+        1,
+        COLOR_UI
+    );
 }
+/*
 
 void renderButton( UIElement const* const pUIElement )
 {
