@@ -8,10 +8,6 @@ UI newUI( void )
 {
     UI ui;
 
-    /// Not used for ncurses
-    ui.windowWidth = -1;
-    ui.windowHeight = -1;
-
     ui.selectScreenElements[ELEMENT_CHOOSE_SIZE].x = 1;
     ui.selectScreenElements[ELEMENT_CHOOSE_SIZE].y = 1;
     ui.selectScreenElements[ELEMENT_CHOOSE_SIZE].width = 17;

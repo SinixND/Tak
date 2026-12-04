@@ -156,25 +156,25 @@ void renderButton(
     );
 }
 
-/*
 void renderStartScreen( UI const* const pUI )
 {
-    attron( COLOR_PAIR( COLORS_UI ) );
+    renderText(
+        pUI,
+        &pUI->selectScreenElements[ELEMENT_CHOOSE_SIZE],
+        &COLOR_UI
+    );
 
-    renderText( &pUI->selectScreenElements[ELEMENT_CHOOSE_SIZE] );
-
-    renderButton( &pUI->selectScreenElements[ELEMENT_3x3] );
-    renderButton( &pUI->selectScreenElements[ELEMENT_4x4] );
-    renderButton( &pUI->selectScreenElements[ELEMENT_5x5] );
-    renderButton( &pUI->selectScreenElements[ELEMENT_6x6] );
-    renderButton( &pUI->selectScreenElements[ELEMENT_7x7] );
-    renderButton( &pUI->selectScreenElements[ELEMENT_8x8] );
-
-    attroff( COLOR_PAIR( COLORS_UI ) );
+    // renderButton( pUI, &pUI->selectScreenElements[ELEMENT_3x3] );
+    // renderButton( pUI, &pUI->selectScreenElements[ELEMENT_4x4] );
+    // renderButton( pUI, &pUI->selectScreenElements[ELEMENT_5x5] );
+    // renderButton( pUI, &pUI->selectScreenElements[ELEMENT_6x6] );
+    // renderButton( pUI, &pUI->selectScreenElements[ELEMENT_7x7] );
+    // renderButton( pUI, &pUI->selectScreenElements[ELEMENT_8x8] );
 }
 
 void renderUI( App const* const pApp )
 {
+    /*
     /// Static
     attron( COLOR_PAIR( COLORS_UI ) );
 
@@ -232,8 +232,9 @@ void renderUI( App const* const pApp )
         &pApp->ui,
         &pApp->game
     );
+*/
 }
-
+/*
 void renderUndo( UI const* const pUI )
 {
     for ( int y = 0; y < pUI->gameScreenElements[ELEMENT_UNDO].height; ++y )
@@ -832,9 +833,10 @@ void renderBoardContent( UI const* const pUI, Game const* const pGame )
         }
     }
 }
-
+*/
 void renderGameEndCommand( UI const* const pUI, Game const* const pGame )
 {
+    /*
     attron( COLOR_PAIR( ( pGame->activePlayer == PLAYER_WHITE ) ? COLORS_PLAYER_WHITE_WEAK : COLORS_PLAYER_BLACK_WEAK ) );
 
     mvprintw(
@@ -853,8 +855,10 @@ void renderGameEndCommand( UI const* const pUI, Game const* const pGame )
     );
 
     refresh();
+*/
 }
 
+/*
 void renderStatic( App const* const pApp );
 void renderInfoPane( UI const* const pUI );
 void renderStackBuffer( UI const* const pUI );

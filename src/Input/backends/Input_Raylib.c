@@ -6,6 +6,26 @@
 #include <assert.h>
 #include <raylib.h>
 
+Tile getTile(
+    float const mouseX,
+    float const mouseY,
+    int const boardSize,
+    UI const* const pUI
+)
+{
+    /// Need ui pointer for unified backend interface
+    assert(
+        pUI
+        && "Invalid pointer"
+    );
+
+    Tile tile = { FILE_NONE, RANK_NONE };
+
+    //TODO
+
+    return tile;
+}
+
 void readUserInput( Input* const pInput )
 {
     assert(

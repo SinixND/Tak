@@ -10,7 +10,7 @@ BINARY   ?= app
 ### Backends ( default: noBackend | ncurses | raylib )
 BACKEND  ?= raylib
 ### Build mode ( default: core | release | debug | fatal )
-BUILD    ?= fatal
+BUILD    ?= debug
 
 ### Entrypoint files
 MAIN := main
