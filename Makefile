@@ -207,7 +207,7 @@ test: test-build test-run ## Build and run tests
 ### DERIVED VARIABLES
 #######################################
 
-CONFIG_PATH := $(PLATFORM)/$(BINARY)/$(BACKEND)/$(BUILD)
+CONFIG_PATH := #$(PLATFORM)/$(BINARY)/$(BACKEND)/$(BUILD)
 
 ### Objects and dependencies
 BUILD_DIR := $(OBJ_DIR)/$(CONFIG_PATH)

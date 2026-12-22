@@ -1,4 +1,5 @@
 #include "UI.h"
+#include "raylib.h"
 
 #ifdef BACKEND_RAYLIB
 UI newUI( void )
@@ -124,6 +125,8 @@ void updateUI(
     int const boardSize
 )
 {
+    pUI->windowWidth = GetRenderWidth();
+    pUI->windowHeight = GetRenderHeight();
 }
 
 #endif
